@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anti-Phishing Training (Simulasi Aman)</title>
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #121826;
+      --accent: #ff3b3b;
+      --ok: #22c55e;
+      --txt: #e5e7eb;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--txt);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell;
+      height: 100%;
+    }
+    .container { padding: 16px; max-width: 980px; margin: auto; }
+    .badge {
+      display:inline-block; padding:6px 10px; border-radius:999px;
+      background:#1f2937; color:#fde68a; font-weight:600; margin-bottom:12px;
+    }
+    .card {
+      background: var(--panel); border-radius: 14px; padding: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      margin-bottom: 16px;
+    }
+    .btn {
+      appearance:none; border:0; border-radius:10px; padding:12px 14px;
+      background:#2563eb; color:white; font-weight:700; cursor:pointer;
+    }
+    .btn.red { background: var(--accent); }
+    .btn.ghost { background: transparent; border:1px solid #374151; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; }
+    .muted { color: var(--muted); }
+
+    /* ===== Overlay Simulasi ===== */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.92);
+      display: none; align-items: center; justify-content: center;
+      z-index: 9999;
+    }
+    .overlay.active { display: flex; }
+    .lock {
+      width: min(92vw, 420px);
+      background: #020617; border: 1px solid #111827;
+      border-radius: 16px; padding: 18px; text-align: center;
+    }
+    .lock h1 { margin: 6px 0 10px; }
+    .timer { font-size: 28px; letter-spacing: 1px; margin: 8px 0; }
+    .warning {
+      background:#7f1d1d; color:#fecaca; padding:10px; border-radius:10px;
+      margin: 10px 0;
+    }
+    .exit {
+      margin-top: 12px; display:flex; gap:10px; justify-content:center;
+    }
+    footer { text-align:center; color:#6b7280; font-size:12px; margin-top:20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">TRAINING MODE — AMAN & LEGAL</span>
+    <div class="card">
+      <h2>Simulasi Anti-Phishing</h2>
+      <p class="muted">
+        Ini hanya <b>simulasi UI</b>. Tidak ada penguncian perangkat, tidak ada pencurian data.
+        Tujuan: edukasi & awareness.
+      </p>
+      <div class="row">
+        <button class="btn red" onclick="startSimulation()">Mulai Simulasi</button>
+        <button class="btn ghost" onclick="showTips()">Tips Deteksi Phishing</button>
+      </div>
+    </div>
+
+    <div class="card" id="tips" style="display:none">
+      <h3>Checklist Deteksi Cepat</h3>
+      <ul class="muted">
+        <li>URL aneh / typo / domain mirip</li>
+        <li>Desakan waktu (“akun diblokir sekarang”)</li>
+        <li>Form minta data sensitif</li>
+        <li>Tidak ada HTTPS / sertifikat mencurigakan</li>
+        <li>Tombol unduhan tak jelas</li>
+      </ul>
+    </div>
+
+    <footer>© Training Lab — Frontend Simulation Only</footer>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay">
+    <div class="lock">
+      <h1>LAYAR TERKUNCI (SIMULASI)</h1>
+      <div class="warning">Ini hanya efek visual di browser.</div>
+      <div class="timer" id="timer">00:30</div>
+      <div class="exit">
+        <button class="btn" onclick="exitSimulation()">Exit Training</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let countdown, remaining = 30;
+
+    function startSimulation() {
+      document.body.style.overflow = 'hidden';
+      const o = document.getElementById('overlay');
+      o.classList.add('active');
+      remaining = 30;
+      tick();
+      countdown = setInterval(tick, 1000);
+    }
+
+    function tick() {
+      const t = document.getElementById('timer');
+      const m = String(Math.floor(remaining / 60)).padStart(2,'0');
+      const s = String(remaining % 60).padStart(2,'0');
+      t.textContent = `${m}:${s}`;
+      if (remaining <= 0) exitSimulation();
+      remaining--;
+    }
+
+    function exitSimulation() {
+      clearInterval(countdown);
+      document.body.style.overflow = '';
+      document.getElementById('overlay').classList.remove('active');
+    }
+
+    function showTips() {
+      const tips = document.getElementById('tips');
+      tips.style.display = tips.style.display === 'none' ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>
